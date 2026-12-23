@@ -19,7 +19,7 @@
   function localize(){
     state.en=document.documentElement.lang==='en';
     $('assistantTitle').textContent=t('Consulta de mercados con IA','Ask the market intelligence assistant');
-    $('assistantIntro').textContent=t('Pregunta en lenguaje natural sobre el comercio colombiano. La IA selecciona una consulta y el sistema responde con datos oficiales y cálculos verificados.','Ask in natural language about Colombian retail. AI selects a query and the system uses official data and validated calculations to respond.');
+    $('assistantIntro').textContent=t('Pregunta en lenguaje natural sobre el comercio colombiano (DANE). La IA selecciona una consulta y el sistema responde con datos oficiales y cálculos verificados.','Ask in natural language about Colombian retail (DANE). AI selects a query and the system uses official data and validated calculations to respond.');
     $('assistantLabel').textContent=t('Tu pregunta','Your question');
     $('assistantQuestion').placeholder=t('¿Cómo está el mercado de alimentos y bebidas sin alcohol?','How is the food and non-alcoholic beverage market doing?');
     $('assistantSubmit').textContent=t('Consultar','Ask');

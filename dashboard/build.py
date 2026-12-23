@@ -7,8 +7,11 @@ import pandas as pd
 from assistant_data import build_assistant_data
 from executive_report import build_report
 import re
+import sys
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from src.consumer import load as load_consumer
 
 def build():
     data=ROOT/'data/processed'; out=ROOT/'site'; out.mkdir(exist_ok=True)
@@ -42,8 +45,15 @@ def build():
         raise ValueError('Forecast series or horizon mismatch')
     payload['forecasts']=json.loads(forecast.to_json(orient='records'))
     payload['forecast_report']=prediction
+    # Complementary consumer data has its own period and validation state.
+    consumer=load_consumer(data/'consumer_confidence.json')
+    payload['consumer']=consumer
+    if consumer.get('history'):
+        shutil.copyfile(data/'consumer_confidence.json',out/'consumer_confidence.json')
+    elif (out/'consumer_confidence.json').exists():
+        (out/'consumer_confidence.json').unlink()
     assistant_data=build_assistant_data(payload, out/'assistant_data.json')
-    brief=build_report(assistant_data,report,prediction,out)
+    brief=build_report(assistant_data,report,prediction,out,consumer=consumer)
     print(f'Executive report generated: {brief["period"]} | {len(brief["alerts"])} screening alerts')
     config=json.loads((ROOT/'dashboard'/'assistant_config.json').read_text(encoding='utf-8-sig'))
     endpoint=config.get('endpoint','').strip().rstrip('/')

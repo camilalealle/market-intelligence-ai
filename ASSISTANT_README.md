@@ -18,7 +18,7 @@ The dashboard sends a question, language and its data period to a single Cloudfl
 | signals | Slowdown, contraction, anomaly or all; latest period |
 | seasonality | One series, descriptive index, monthly mean 100 |
 
-The DANE food and non-alcoholic beverages category is combined; the assistant cannot distinguish beverage-only or brand sales. No geographic, company, market share or consumer-specific data are available. Forecast bands are not guarantees. The model can choose the wrong valid tool or series, so the selected query, source and scope remain visible; use the dashboard for verification. Factual numerical answers are not authored by the model.
+The DANE food and non-alcoholic beverages category is combined; the assistant cannot distinguish beverage-only or brand sales. The assistant is scoped to DANE retail data; the complementary Fedesarrollo confidence series appears in the dashboard and executive report but is not queried by the assistant. No geographic, company, market share or individual consumer-specific data are available. Forecast bands are not guarantees. The model can choose the wrong valid tool or series, so the selected query, source and scope remain visible; use the dashboard for verification. Factual numerical answers are not authored by the model.
 
 ## Local checks
 

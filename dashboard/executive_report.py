@@ -207,6 +207,25 @@ STYLE = """
 @media print{@page{size:A4;margin:10mm}body,:root{background:white;font-size:11px;color:#17283c}header{padding:0 0 7px;background:white;color:#17283c;border-bottom:2px solid #087c80}header small,header p{color:#52677b}h1{font-size:23px}.wrap{padding:8px 0;max-width:none}.actions,.links,footer,details{display:none}.card,section{padding:8px;margin:5px 0}.lead{font-size:12px;margin-bottom:5px}.card strong{font-size:18px}.cards{gap:5px;margin-bottom:5px}.split,.rec,.forecast-summary{gap:6px}.rec p,table,.trust{font-size:10px}.muted,th{font-size:9px}h2{font-size:14px;margin-bottom:4px}h3{font-size:12px}th,td{padding:5px 4px}.ranklist li{padding:4px 0}.forecast-next{padding:6px}.forecast-next strong{font-size:18px}p{line-height:1.35;margin:4px 0}.trust{break-inside:avoid}section{break-inside:avoid}}
 """
 
+def consumer_reading(f,en=False):
+    """Short context, not a causal or forecast claim. Independently dated source."""
+    c=f.get("consumer")
+    if c is None: return None
+    t=lambda es,eng:eng if en else es
+    if not c.get("history"):
+        return t("Confianza del consumidor temporalmente no disponible; el análisis del comercio sigue disponible.",
+                 "Consumer confidence temporarily unavailable; the retail analysis remains available.")
+    hist=c["history"];cur,prev=hist[-1],hist[-2]
+    n=lambda v,s="%":number(v,en,s,True)
+    text=t(f"{month(c['period'],en)}: balance de confianza {n(cur['icc'])} ({n(cur['icc']-prev['icc'],' pp')} frente al mes anterior).",
+           f"{month(c['period'],en)}: confidence balance {n(cur['icc'])} ({n(cur['icc']-prev['icc'],' pp')} versus previous month).")
+    aligned=next((r for r in hist if r["period"]==f["period"]),None)
+    if aligned and c["period"]!=f["period"]:
+        text+=" "+t(f"En {month(f['period'],en)} (mes del comercio), fue {n(aligned['icc'])}.",f"In {month(f['period'],en)} (retail reference month), it was {n(aligned['icc'])}.")
+    if c["status"]=="retained":
+        text+=" "+t("Actualización no verificada; último dato validado.","Refresh not verified; last validated observation.")
+    return text+" "+t("Es una medida de opinión, no de ventas; no establece causalidad.","This measures opinion, not sales; it does not establish causality.")
+
 def render_html(f,en=False):
     c=content(f,en);t=c["t"];n=c["n"];e=lambda x:escape(str(x),quote=True)
     def color(v):return "pos" if v is not None and v>0 else "neg" if v is not None and v<0 else "neutral"
@@ -217,6 +236,9 @@ def render_html(f,en=False):
         return '<ul class="ranklist">'+''.join(f'<li><span>{e(label(r["series_id"],en))}</span><strong class="{color(r["yoy_pct"])}">{e(n(r["yoy_pct"],signed=True))}</strong></li>' for r in rows)+'</ul>'
     def table(headers,rows,classes):
         return '<div class="scroll"><table><thead><tr>'+''.join(f'<th>{e(h)}</th>' for h in headers)+'</tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td class="{e(k)}">{e(v)}</td>' for v,k in zip(row,cls))+'</tr>' for row,cls in zip(rows,classes))+'</tbody></table></div>'
+    consumer=consumer_reading(f,en)
+    source=f.get('consumer',{}).get('source')
+    consumer_html='' if consumer is None else f'<section><h2>{e(t("Confianza del consumidor","Consumer confidence"))}</h2><p>{e(consumer)}</p>'+ (f'<p class="muted"><a href="{e(source)}">Fedesarrollo · EOC</a></p>' if source else '')+'</section>'
     active=f["alerts"][:4]
     rows=[(label(a["series_id"],en),n(a["yoy_pct"],signed=True),n(a["trend3_pct"],signed=True),n(a["acceleration_pp"]," pp",True),alert_reading(a,en)) for a in active]
     classes=[("", "numeric "+color(a["yoy_pct"]), "numeric "+color(a["trend3_pct"]), "numeric "+color(a["acceleration_pp"]),"reading") for a in active]
@@ -230,6 +252,7 @@ def render_html(f,en=False):
 <main class="wrap"><p class="lead">{e(c["lead"])}</p><div class="cards">{''.join(card(x) for x in c["cards"])}</div>
 <div class="split"><section><h2>{e(t("Dónde crece más","Strongest growth"))}</h2>{ranklist(c["growing"],t("Ninguna categoría registra crecimiento real.","No category shows real growth."))}<p class="muted">{e(t("Hasta tres categorías con mayor crecimiento real interanual.","Up to three categories with the highest real YoY growth."))}</p></section>
 <section><h2>{e(t("Dónde caen las ventas","Where sales decline"))}</h2>{ranklist(c["falling"],t("Ninguna categoría registra caída real.","No category shows a real decline."))}<p class="muted">{e(t("Hasta tres categorías con las mayores caídas reales interanuales.","Up to three categories with the largest real YoY declines."))}</p></section></div>
+{consumer_html}
 <section><h2>{e(t("Qué debemos vigilar","What to watch"))}</h2><p>{e(c["watch"])}</p>{watch_table}<p class="muted">{e(t("Último mes y promedio móvil de 3 meses: variación real respecto al año anterior. Cambio de tendencia: diferencia frente al promedio de los 3 meses previos (pp). Se muestran hasta cuatro prioridades;","Latest month and 3-month mean: real YoY growth. Trend change compares the preceding 3-month mean (pp). Up to four priorities are shown;"))} <a href="market_alerts.json">{e(t("ver todas","see all"))}</a>.</p></section>
 <section class="forecast"><h2>{e(t("Qué podemos esperar","What to expect"))}</h2><div class="forecast-summary"><div><p><strong>{e(c["forecast"])}</strong></p><p>{e(c["uncertainty"])}</p></div><div class="forecast-next"><small>{e(t("Próximo dato previsto · ","Next forecast observation · ")+month(next_["period"],en))}</small><strong class="{color(next_["yoy_pct"])}">{e(n(next_["yoy_pct"],signed=True))}</strong><span>{e(t("Rango 95%: ","95% band: ")+n(next_["yoy_lower95_pct"],signed=True)+" / "+n(next_["yoy_upper95_pct"],signed=True))}</span></div></div><p class="muted">{e(t("Pronósticos del índice real agregado, seis meses desde el último dato publicado. Bandas empíricas de incertidumbre, no garantías.","Aggregate real-index forecasts for six months after the latest published observation. Empirical uncertainty bands, not guarantees."))}</p>
 <details><summary>{e(t("Ver pronóstico completo y validación","View full forecast and validation"))}</summary>{forecast}<p class="muted">{e(c["evaluation"])}</p></details></section>
@@ -243,6 +266,10 @@ def render_markdown(f):
     lines += [f"- {label(r['series_id'])}: {n(r['yoy_pct'],signed=True)}" for r in c["growing"]] or ["- Ninguna categoría muestra crecimiento real."]
     lines+=["","## Dónde caen las ventas"]
     lines += [f"- {label(r['series_id'])}: {n(r['yoy_pct'],signed=True)}" for r in c["falling"]] or ["- Ninguna categoría muestra caída real."]
+    consumer=consumer_reading(f)
+    if consumer is not None:
+        lines += ["","## Confianza del consumidor",consumer]
+        if f.get("consumer",{}).get("source"): lines.append(f"[Fedesarrollo · EOC]({f['consumer']['source']})")
     lines+=["","## Qué vigilar",c["watch"],"",
             "| Categoría | Último mes | Promedio 3m | Cambio de tendencia | Lectura |","|---|---:|---:|---:|---|"]
     for a in f["alerts"][:4]:
@@ -256,8 +283,9 @@ def render_markdown(f):
     lines+=["","## Fuente y alcance",c["trust"],"",c["limitations"],"",f"[Informe ejecutivo]({SITE}report.html) · [Fuente oficial]({SOURCE}) · [Alertas]({SITE}market_alerts.json)",""]
     return "\n".join(lines)
 
-def build_report(data,verification,forecast_report,out:Path):
+def build_report(data,verification,forecast_report,out:Path,consumer=None):
     facts=derive_brief(data,verification,forecast_report)
+    if consumer is not None: facts["consumer"]=consumer
     (out/"report.html").write_text(render_html(facts),encoding="utf-8")
     (out/"report-en.html").write_text(render_html(facts,True),encoding="utf-8")
     (out/"executive_summary.md").write_text(render_markdown(facts),encoding="utf-8")

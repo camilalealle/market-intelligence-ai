@@ -35,6 +35,9 @@ jobs:
       - name: Run data pipeline
         run: python main.py
 
+      - name: Refresh consumer confidence context
+        run: python -m src.consumer
+
       - name: Run automated tests
         run: python -m unittest discover -s tests
 
@@ -64,7 +67,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes detected."
           else
-            git commit -m "data: update DANE market indices"
+            git commit -m "data: refresh market and consumer indicators"
             git push
           fi
 
