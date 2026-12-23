@@ -1,0 +1,6 @@
+series_id,origin,model,error
+C01,2021-10-01,sarima,Maximum Likelihood optimization failed to converge. Check mle_retvals
+C01,2023-04-01,sarima,Maximum Likelihood optimization failed to converge. Check mle_retvals
+C01,2023-10-01,sarima,Maximum Likelihood optimization failed to converge. Check mle_retvals
+C01,2025-04-01,sarima,Maximum Likelihood optimization failed to converge. Check mle_retvals
+C03,2021-04-01,sarima,Maximum Likelihood optimization failed to converge. Check mle_retvals

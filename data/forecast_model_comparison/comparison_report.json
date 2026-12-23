@@ -1,0 +1,128 @@
+{
+  "period": "2026-10",
+  "source_sha256": "ff38eb1bfebcc0e7b7249ba8fc02262221f588808ad15d1cc3cfa861812afdef",
+  "models": {
+    "conservative_policy": {
+      "n": 816,
+      "mae": 9.120155406768736,
+      "rmse": 14.886410773642197,
+      "mase": 0.8255771007152253,
+      "bias": 0.5000065939126618,
+      "fallback_predictions": 0,
+      "series_beating_baseline": 10,
+      "series_equal_baseline": 0
+    },
+    "holt_winters": {
+      "n": 816,
+      "mae": 9.223708071337718,
+      "rmse": 14.304498556062589,
+      "mase": 0.8377305885406853,
+      "bias": -1.0674339277833162,
+      "fallback_predictions": 0,
+      "series_beating_baseline": 13,
+      "series_equal_baseline": 0
+    },
+    "log_seasonal_regression": {
+      "n": 816,
+      "mae": 15.672018909973346,
+      "rmse": 23.13091082454165,
+      "mase": 1.408062413068538,
+      "bias": -2.695855811608035,
+      "fallback_predictions": 0,
+      "series_beating_baseline": 3,
+      "series_equal_baseline": 0
+    },
+    "sarima": {
+      "n": 816,
+      "mae": 9.682560193319397,
+      "rmse": 15.20431389794968,
+      "mase": 0.8716120145770412,
+      "bias": -2.721193400577389,
+      "fallback_predictions": 18,
+      "series_beating_baseline": 12,
+      "series_equal_baseline": 0
+    },
+    "seasonal_drift": {
+      "n": 816,
+      "mae": 10.171181765235414,
+      "rmse": 15.944591859657564,
+      "mase": 0.9249983371487135,
+      "bias": 2.469656828344132,
+      "fallback_predictions": 0,
+      "series_beating_baseline": 13,
+      "series_equal_baseline": 0
+    },
+    "seasonal_naive": {
+      "n": 816,
+      "mae": 11.913896972944325,
+      "rmse": 18.990003082899122,
+      "mase": 1.0798781244552291,
+      "bias": 5.982804166759013,
+      "fallback_predictions": 0,
+      "series_beating_baseline": 0,
+      "series_equal_baseline": 17
+    }
+  },
+  "t01": {
+    "conservative_policy": {
+      "n": 48,
+      "mae": 4.395346141272243,
+      "rmse": 5.350864638372142,
+      "mase": 0.6242837100378685,
+      "bias": -0.08362948703017548,
+      "fallback_predictions": 0
+    },
+    "holt_winters": {
+      "n": 48,
+      "mae": 4.289460860682369,
+      "rmse": 5.2317178032328995,
+      "mase": 0.60991083445137,
+      "bias": 0.03647380223152208,
+      "fallback_predictions": 0
+    },
+    "log_seasonal_regression": {
+      "n": 48,
+      "mae": 8.689276551403998,
+      "rmse": 9.758881179375653,
+      "mase": 1.233867461385225,
+      "bias": -1.306814391158495,
+      "fallback_predictions": 0
+    },
+    "sarima": {
+      "n": 48,
+      "mae": 4.662012639193477,
+      "rmse": 5.74080777125185,
+      "mase": 0.6622673348372144,
+      "bias": -0.6609026250950665,
+      "fallback_predictions": 0
+    },
+    "seasonal_drift": {
+      "n": 48,
+      "mae": 6.707206974299626,
+      "rmse": 7.788963584729061,
+      "mase": 0.9625280391845102,
+      "bias": 2.3529703610420296,
+      "fallback_predictions": 0
+    },
+    "seasonal_naive": {
+      "n": 48,
+      "mae": 8.116617971549799,
+      "rmse": 9.410721632504405,
+      "mase": 1.1583890958341514,
+      "bias": 4.538332435932625,
+      "fallback_predictions": 0
+    }
+  },
+  "policy_selection_counts": {
+    "holt_winters": 63,
+    "sarima": 36,
+    "seasonal_naive": 27,
+    "seasonal_drift": 10
+  },
+  "failure_count": 5,
+  "outer_blocks_per_series": 8,
+  "horizon": 6,
+  "outer_target_start": "2022-11-01",
+  "outer_target_end": "2026-10-01",
+  "note": "Exploratory retrospective comparison of revised historical data, not independent prospective validation. Nonconverged/invalid candidate forecasts use Seasonal Naive; failure count includes inner training blocks. Policy uses preceding four disjoint blocks only; the 10% threshold is a proposed heuristic, not a statistical test."
+}
