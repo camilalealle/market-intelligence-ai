@@ -9,3 +9,49 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}nav a{background:whit
 .report-link{display:inline-block;margin-top:9px;padding:8px 12px;border:1px solid #b8d2d2;border-radius:6px;text-decoration:none;font-weight:650;background:#f0f8f7}
 #consumer [hidden]{display:none!important}
 #consumerChart{height:260px}
+
+/* Responsive dashboard: contain tables and plots without clipping their data. */
+.card,.panel,.forecast-metric,.filters label,.assistant-panel #assistantResult{min-width:0}
+.chart,.tall,.forecast-chart,.scroll{width:100%;max-width:100%;min-width:0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:700px){
+  header{padding:22px 16px;gap:10px}
+  header>div{min-width:0}
+  header small{letter-spacing:1px;overflow-wrap:anywhere}
+  header h1{font-size:clamp(23px,6.5vw,30px);overflow-wrap:break-word}
+  #lang{flex:none;min-height:40px}
+  main{padding:16px 10px}
+  .panel{padding:12px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .card{padding:11px;overflow-wrap:break-word}
+  .card strong{font-size:24px}
+  nav{gap:6px}
+  nav a{padding:8px 10px;font-size:13px}
+  .forecast-metrics{grid-template-columns:minmax(0,1fr);gap:8px}
+  .forecast-metric strong{overflow-wrap:break-word}
+  .filters label{max-width:100%}
+  .filters select{width:100%;font-size:16px}
+  .assistant-input{flex-wrap:wrap}
+  .assistant-input input{flex:1 1 100%;width:100%;font-size:16px}
+  .assistant-input button{width:100%;min-height:44px}
+  .assistant-examples button{max-width:100%;overflow-wrap:break-word}
+  .assistant-evidence,.downloads{overflow-wrap:anywhere}
+  .downloads a{max-width:100%}
+  .chart{height:300px}
+  #consumerChart{height:270px}
+  #season{height:320px}
+  #matrix{height:340px}
+  .forecast-chart{height:360px}
+  /* Touch users do not need the desktop floating toolbar obscuring titles. */
+  .js-plotly-plot .modebar-container{display:none!important}
+  .mobile-ranking{height:auto;display:grid;gap:14px;padding:8px 0 4px}
+  .ranking-row{min-width:0}
+  .ranking-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:13px;line-height:1.35;margin-bottom:5px}
+  .ranking-label span{min-width:0;overflow-wrap:break-word}
+  .ranking-label strong{flex:none;font-size:13px;white-space:nowrap}
+  .ranking-track{position:relative;height:12px;border-radius:3px;background:#eef3f7}
+  .ranking-bar{position:absolute;height:100%;top:0;border-radius:2px}
+  .ranking-bar.positive{background:#087c80}
+  .ranking-bar.negative{background:#b54747}
+  .ranking-zero{position:absolute;top:-2px;bottom:-2px;width:1px;background:#7186a0;z-index:1}
+}
