@@ -1,0 +1,783 @@
+{
+  "period": "2026-10",
+  "status": "passed",
+  "checks": 96,
+  "tolerance_pp": 0.05,
+  "max_absolute_error_pp": 7.283063041541027e-14,
+  "excluded_series": [
+    "C01",
+    "C10",
+    "T01",
+    "T03"
+  ],
+  "details": [
+    {
+      "series_id": "T02",
+      "index_type": "nominal",
+      "metric": "yoy_pct",
+      "official": 7.351358160572772,
+      "calculated": 7.351358160572752,
+      "absolute_error_pp": 2.042810365310288e-14
+    },
+    {
+      "series_id": "T02",
+      "index_type": "nominal",
+      "metric": "ytd_pct",
+      "official": 7.934344756691885,
+      "calculated": 7.93434475669188,
+      "absolute_error_pp": 5.329070518200751e-15
+    },
+    {
+      "series_id": "T02",
+      "index_type": "nominal",
+      "metric": "rolling12_pct",
+      "official": 7.997114978154656,
+      "calculated": 7.997114978154651,
+      "absolute_error_pp": 4.440892098500626e-15
+    },
+    {
+      "series_id": "T02",
+      "index_type": "real",
+      "metric": "yoy_pct",
+      "official": 3.7941246160470286,
+      "calculated": 3.7941246160470676,
+      "absolute_error_pp": 3.907985046680551e-14
+    },
+    {
+      "series_id": "T02",
+      "index_type": "real",
+      "metric": "ytd_pct",
+      "official": 5.622967938983805,
+      "calculated": 5.622967938983803,
+      "absolute_error_pp": 2.6645352591003757e-15
+    },
+    {
+      "series_id": "T02",
+      "index_type": "real",
+      "metric": "rolling12_pct",
+      "official": 6.032945595588629,
+      "calculated": 6.0329455955886235,
+      "absolute_error_pp": 5.329070518200751e-15
+    },
+    {
+      "series_id": "T04",
+      "index_type": "nominal",
+      "metric": "yoy_pct",
+      "official": 8.095655971141682,
+      "calculated": 8.095655971141657,
+      "absolute_error_pp": 2.4868995751603507e-14
+    },
+    {
+      "series_id": "T04",
+      "index_type": "nominal",
+      "metric": "ytd_pct",
+      "official": 9.643485691770366,
+      "calculated": 9.643485691770358,
+      "absolute_error_pp": 7.105427357601002e-15
+    },
+    {
+      "series_id": "T04",
+      "index_type": "nominal",
+      "metric": "rolling12_pct",
+      "official": 9.672525116102477,
+      "calculated": 9.67252511610246,
+      "absolute_error_pp": 1.7763568394002505e-14
+    },
+    {
+      "series_id": "T04",
+      "index_type": "real",
+      "metric": "yoy_pct",
+      "official": 4.451650461674433,
+      "calculated": 4.451650461674506,
+      "absolute_error_pp": 7.283063041541027e-14
+    },
+    {
+      "series_id": "T04",
+      "index_type": "real",
+      "metric": "ytd_pct",
+      "official": 7.363145798730585,
+      "calculated": 7.363145798730608,
+      "absolute_error_pp": 2.3092638912203256e-14
+    },
+    {
+      "series_id": "T04",
+      "index_type": "real",
+      "metric": "rolling12_pct",
+      "official": 7.908728484640363,
+      "calculated": 7.9087284846403705,
+      "absolute_error_pp": 7.105427357601002e-15
+    },
+    {
+      "series_id": "C02",
+      "index_type": "nominal",
+      "metric": "yoy_pct",
+      "official": 5.6938873699432975,
+      "calculated": 5.693887369943296,
+      "absolute_error_pp": 1.7763568394002505e-15
+    },
+    {
+      "series_id": "C02",
+      "index_type": "nominal",
+      "metric": "ytd_pct",
+      "official": 9.397571200348764,
+      "calculated": 9.397571200348786,
+      "absolute_error_pp": 2.1316282072803006e-14
+    },
+    {
+      "series_id": "C02",
+      "index_type": "nominal",
+      "metric": "rolling12_pct",
+      "official": 9.95778037405124,
+      "calculated": 9.95778037405124,
+      "absolute_error_pp": 0.0
+    },
+    {
+      "series_id": "C02",
+      "index_type": "real",
+      "metric": "yoy_pct",
+      "official": 1.480663261891337,
+      "calculated": 1.4806632618913351,
+      "absolute_error_pp": 1.7763568394002505e-15
+    },
+    {
+      "series_id": "C02",
+      "index_type": "real",
+      "metric": "ytd_pct",
+      "official": 3.1840069022402133,
+      "calculated": 3.1840069022402107,
+      "absolute_error_pp": 2.6645352591003757e-15
+    },
+    {
+      "series_id": "C02",
+      "index_type": "real",
+      "metric": "rolling12_pct",
+      "official": 3.9288150455011817,
+      "calculated": 3.9288150455011994,
+      "absolute_error_pp": 1.7763568394002505e-14
+    },
+    {
+      "series_id": "C03",
+      "index_type": "nominal",
+      "metric": "yoy_pct",
+      "official": 0.20496644496328997,
+      "calculated": 0.20496644496328376,
+      "absolute_error_pp": 6.217248937900877e-15
+    },
+    {
+      "series_id": "C03",
+      "index_type": "nominal",
+      "metric": "ytd_pct",
+      "official": 3.9095130432118594,
+      "calculated": 3.909513043211854,
+      "absolute_error_pp": 5.329070518200751e-15
+    },
+    {
+      "series_id": "C03",
+      "index_type": "nominal",
+      "metric": "rolling12_pct",
+      "official": 4.690409923466092,
+      "calculated": 4.690409923466099,
+      "absolute_error_pp": 7.105427357601002e-15
+    },
+    {
+      "series_id": "C03",
+      "index_type": "real",
+      "metric": "yoy_pct",
+      "official": -2.7024137921810194,
+      "calculated": -2.7024137921810243,
+      "absolute_error_pp": 4.884981308350689e-15
+    },
+    {
+      "series_id": "C03",
+      "index_type": "real",
+      "metric": "ytd_pct",
+      "official": 1.0348160156606667,
+      "calculated": 1.0348160156606667,
+      "absolute_error_pp": 0.0
+    },
+    {
+      "series_id": "C03",
+      "index_type": "real",
+      "metric": "rolling12_pct",
+      "official": 2.023693105227366,
+      "calculated": 2.0236931052273643,
+      "absolute_error_pp": 1.7763568394002505e-15
+    },
+    {
+      "series_id": "C04",
+      "index_type": "nominal",
+      "metric": "yoy_pct",
+      "official": -3.8456366062951446,
+      "calculated": -3.845636606295144,
+      "absolute_error_pp": 4.440892098500626e-16
+    },
+    {
+      "series_id": "C04",
+      "index_type": "nominal",
+      "metric": "ytd_pct",
+      "official": 2.1845442871329226,
+      "calculated": 2.1845442871329057,
+      "absolute_error_pp": 1.687538997430238e-14
+    },
+    {
+      "series_id": "C04",
+      "index_type": "nominal",
+      "metric": "rolling12_pct",
+      "official": 4.003296139894076,
+      "calculated": 4.0032961398940525,
+      "absolute_error_pp": 2.3092638912203256e-14
+    },
+    {
+      "series_id": "C04",
+      "index_type": "real",
+      "metric": "yoy_pct",
+      "official": -5.971477116529556,
+      "calculated": -5.971477116529556,
+      "absolute_error_pp": 0.0
+    },
+    {
+      "series_id": "C04",
+      "index_type": "real",
+      "metric": "ytd_pct",
+      "official": 0.3160339356383872,
+      "calculated": 0.31603393563841564,
+      "absolute_error_pp": 2.842170943040401e-14
+    },
+    {
+      "series_id": "C04",
+      "index_type": "real",
+      "metric": "rolling12_pct",
+      "official": 2.3470007496234473,
+      "calculated": 2.347000749623418,
+      "absolute_error_pp": 2.930988785010413e-14
+    },
+    {
+      "series_id": "C05",
+      "index_type": "nominal",
+      "metric": "yoy_pct",
+      "official": 10.106372749150893,
+      "calculated": 10.106372749150893,
+      "absolute_error_pp": 0.0
+    },
+    {
+      "series_id": "C05",
+      "index_type": "nominal",
+      "metric": "ytd_pct",
+      "official": 10.067785696505211,
+      "calculated": 10.067785696505194,
+      "absolute_error_pp": 1.7763568394002505e-14
+    },
+    {
+      "series_id": "C05",
+      "index_type": "nominal",
+      "metric": "rolling12_pct",
+      "official": 10.434891369967445,
+      "calculated": 10.434891369967424,
+      "absolute_error_pp": 2.1316282072803006e-14
+    },
+    {
+      "series_id": "C05",
+      "index_type": "real",
+      "metric": "yoy_pct",
+      "official": 3.1198655217922635,
+      "calculated": 3.1198655217922644,
+      "absolute_error_pp": 8.881784197001252e-16
+    },
+    {
+      "series_id": "C05",
+      "index_type": "real",
+      "metric": "ytd_pct",
+      "official": 2.171404355947132,
+      "calculated": 2.1714043559471374,
+      "absolute_error_pp": 5.329070518200751e-15
+    },
+    {
+      "series_id": "C05",
+      "index_type": "real",
+      "metric": "rolling12_pct",
+      "official": 2.631782565596623,
+      "calculated": 2.6317825655965965,
+      "absolute_error_pp": 2.6645352591003757e-14
+    },
+    {
+      "series_id": "C06",
+      "index_type": "nominal",
+      "metric": "yoy_pct",
+      "official": 10.789830314592663,
+      "calculated": 10.789830314592663,
+      "absolute_error_pp": 0.0
+    },
+    {
+      "series_id": "C06",
+      "index_type": "nominal",
+      "metric": "ytd_pct",
+      "official": 11.903482846542772,
+      "calculated": 11.903482846542769,
+      "absolute_error_pp": 3.552713678800501e-15
+    },
+    {
+      "series_id": "C06",
+      "index_type": "nominal",
+      "metric": "rolling12_pct",
+      "official": 11.616645087279892,
+      "calculated": 11.616645087279887,
+      "absolute_error_pp": 5.329070518200751e-15
+    },
+    {
+      "series_id": "C06",
+      "index_type": "real",
+      "metric": "yoy_pct",
+      "official": 7.271133792001791,
+      "calculated": 7.271133792001794,
+      "absolute_error_pp": 2.6645352591003757e-15
+    },
+    {
+      "series_id": "C06",
+      "index_type": "real",
+      "metric": "ytd_pct",
+      "official": 7.914867058939848,
+      "calculated": 7.914867058939845,
+      "absolute_error_pp": 2.6645352591003757e-15
+    },
+    {
+      "series_id": "C06",
+      "index_type": "real",
+      "metric": "rolling12_pct",
+      "official": 7.805960688311259,
+      "calculated": 7.805960688311253,
+      "absolute_error_pp": 6.217248937900877e-15
+    },
+    {
+      "series_id": "C07",
+      "index_type": "nominal",
+      "metric": "yoy_pct",
+      "official": 9.234445504907441,
+      "calculated": 9.234445504907441,
+      "absolute_error_pp": 0.0
+    },
+    {
+      "series_id": "C07",
+      "index_type": "nominal",
+      "metric": "ytd_pct",
+      "official": 16.222104040163316,
+      "calculated": 16.222104040163288,
+      "absolute_error_pp": 2.842170943040401e-14
+    },
+    {
+      "series_id": "C07",
+      "index_type": "nominal",
+      "metric": "rolling12_pct",
+      "official": 16.683788273847398,
+      "calculated": 16.683788273847355,
+      "absolute_error_pp": 4.263256414560601e-14
+    },
+    {
+      "series_id": "C07",
+      "index_type": "real",
+      "metric": "yoy_pct",
+      "official": 7.772858421565303,
+      "calculated": 7.7728584215652985,
+      "absolute_error_pp": 4.440892098500626e-15
+    },
+    {
+      "series_id": "C07",
+      "index_type": "real",
+      "metric": "ytd_pct",
+      "official": 15.587617065674976,
+      "calculated": 15.587617065674998,
+      "absolute_error_pp": 2.1316282072803006e-14
+    },
+    {
+      "series_id": "C07",
+      "index_type": "real",
+      "metric": "rolling12_pct",
+      "official": 16.229122169596977,
+      "calculated": 16.229122169596977,
+      "absolute_error_pp": 0.0
+    },
+    {
+      "series_id": "C08",
+      "index_type": "nominal",
+      "metric": "yoy_pct",
+      "official": 13.018636134241305,
+      "calculated": 13.018636134241302,
+      "absolute_error_pp": 3.552713678800501e-15
+    },
+    {
+      "series_id": "C08",
+      "index_type": "nominal",
+      "metric": "ytd_pct",
+      "official": 16.509872103749032,
+      "calculated": 16.50987210374899,
+      "absolute_error_pp": 4.263256414560601e-14
+    },
+    {
+      "series_id": "C08",
+      "index_type": "nominal",
+      "metric": "rolling12_pct",
+      "official": 15.76996102711081,
+      "calculated": 15.769961027110813,
+      "absolute_error_pp": 3.552713678800501e-15
+    },
+    {
+      "series_id": "C08",
+      "index_type": "real",
+      "metric": "yoy_pct",
+      "official": 9.779489786514688,
+      "calculated": 9.779489786514684,
+      "absolute_error_pp": 3.552713678800501e-15
+    },
+    {
+      "series_id": "C08",
+      "index_type": "real",
+      "metric": "ytd_pct",
+      "official": 13.734112295145323,
+      "calculated": 13.734112295145362,
+      "absolute_error_pp": 3.907985046680551e-14
+    },
+    {
+      "series_id": "C08",
+      "index_type": "real",
+      "metric": "rolling12_pct",
+      "official": 13.057753350490614,
+      "calculated": 13.057753350490664,
+      "absolute_error_pp": 4.973799150320701e-14
+    },
+    {
+      "series_id": "C09",
+      "index_type": "nominal",
+      "metric": "yoy_pct",
+      "official": 17.685154067159587,
+      "calculated": 17.68515406715958,
+      "absolute_error_pp": 7.105427357601002e-15
+    },
+    {
+      "series_id": "C09",
+      "index_type": "nominal",
+      "metric": "ytd_pct",
+      "official": 14.842079784394073,
+      "calculated": 14.842079784394047,
+      "absolute_error_pp": 2.6645352591003757e-14
+    },
+    {
+      "series_id": "C09",
+      "index_type": "nominal",
+      "metric": "rolling12_pct",
+      "official": 14.457940614004158,
+      "calculated": 14.457940614004183,
+      "absolute_error_pp": 2.4868995751603507e-14
+    },
+    {
+      "series_id": "C09",
+      "index_type": "real",
+      "metric": "yoy_pct",
+      "official": 11.185881638414031,
+      "calculated": 11.185881638414031,
+      "absolute_error_pp": 0.0
+    },
+    {
+      "series_id": "C09",
+      "index_type": "real",
+      "metric": "ytd_pct",
+      "official": 9.618448421555527,
+      "calculated": 9.618448421555525,
+      "absolute_error_pp": 1.7763568394002505e-15
+    },
+    {
+      "series_id": "C09",
+      "index_type": "real",
+      "metric": "rolling12_pct",
+      "official": 9.585617987491062,
+      "calculated": 9.58561798749107,
+      "absolute_error_pp": 7.105427357601002e-15
+    },
+    {
+      "series_id": "C11",
+      "index_type": "nominal",
+      "metric": "yoy_pct",
+      "official": 4.892788760348623,
+      "calculated": 4.892788760348621,
+      "absolute_error_pp": 1.7763568394002505e-15
+    },
+    {
+      "series_id": "C11",
+      "index_type": "nominal",
+      "metric": "ytd_pct",
+      "official": 33.77694296505237,
+      "calculated": 33.776942965052385,
+      "absolute_error_pp": 1.4210854715202004e-14
+    },
+    {
+      "series_id": "C11",
+      "index_type": "nominal",
+      "metric": "rolling12_pct",
+      "official": 29.860592301420922,
+      "calculated": 29.86059230142093,
+      "absolute_error_pp": 7.105427357601002e-15
+    },
+    {
+      "series_id": "C11",
+      "index_type": "real",
+      "metric": "yoy_pct",
+      "official": 2.55300531713074,
+      "calculated": 2.553005317130741,
+      "absolute_error_pp": 8.881784197001252e-16
+    },
+    {
+      "series_id": "C11",
+      "index_type": "real",
+      "metric": "ytd_pct",
+      "official": 30.487995303907013,
+      "calculated": 30.487995303907066,
+      "absolute_error_pp": 5.3290705182007514e-14
+    },
+    {
+      "series_id": "C11",
+      "index_type": "real",
+      "metric": "rolling12_pct",
+      "official": 26.480991686581163,
+      "calculated": 26.480991686581156,
+      "absolute_error_pp": 7.105427357601002e-15
+    },
+    {
+      "series_id": "C12",
+      "index_type": "nominal",
+      "metric": "yoy_pct",
+      "official": 6.478198053298456,
+      "calculated": 6.478198053298456,
+      "absolute_error_pp": 0.0
+    },
+    {
+      "series_id": "C12",
+      "index_type": "nominal",
+      "metric": "ytd_pct",
+      "official": 9.419237189689,
+      "calculated": 9.419237189689023,
+      "absolute_error_pp": 2.3092638912203256e-14
+    },
+    {
+      "series_id": "C12",
+      "index_type": "nominal",
+      "metric": "rolling12_pct",
+      "official": 9.468310010935241,
+      "calculated": 9.468310010935198,
+      "absolute_error_pp": 4.263256414560601e-14
+    },
+    {
+      "series_id": "C12",
+      "index_type": "real",
+      "metric": "yoy_pct",
+      "official": 3.090749967171959,
+      "calculated": 3.0907499671719574,
+      "absolute_error_pp": 1.7763568394002505e-15
+    },
+    {
+      "series_id": "C12",
+      "index_type": "real",
+      "metric": "ytd_pct",
+      "official": 6.315779510932629,
+      "calculated": 6.315779510932629,
+      "absolute_error_pp": 0.0
+    },
+    {
+      "series_id": "C12",
+      "index_type": "real",
+      "metric": "rolling12_pct",
+      "official": 6.586676714771201,
+      "calculated": 6.586676714771178,
+      "absolute_error_pp": 2.3092638912203256e-14
+    },
+    {
+      "series_id": "C13",
+      "index_type": "nominal",
+      "metric": "yoy_pct",
+      "official": 15.523459437408874,
+      "calculated": 15.52345943740887,
+      "absolute_error_pp": 3.552713678800501e-15
+    },
+    {
+      "series_id": "C13",
+      "index_type": "nominal",
+      "metric": "ytd_pct",
+      "official": 15.13866734287322,
+      "calculated": 15.138667342873212,
+      "absolute_error_pp": 7.105427357601002e-15
+    },
+    {
+      "series_id": "C13",
+      "index_type": "nominal",
+      "metric": "rolling12_pct",
+      "official": 14.579636136612592,
+      "calculated": 14.579636136612638,
+      "absolute_error_pp": 4.618527782440651e-14
+    },
+    {
+      "series_id": "C13",
+      "index_type": "real",
+      "metric": "yoy_pct",
+      "official": 10.848579765061189,
+      "calculated": 10.848579765061196,
+      "absolute_error_pp": 7.105427357601002e-15
+    },
+    {
+      "series_id": "C13",
+      "index_type": "real",
+      "metric": "ytd_pct",
+      "official": 7.9962377064951795,
+      "calculated": 7.9962377064951795,
+      "absolute_error_pp": 0.0
+    },
+    {
+      "series_id": "C13",
+      "index_type": "real",
+      "metric": "rolling12_pct",
+      "official": 7.933345216576399,
+      "calculated": 7.933345216576426,
+      "absolute_error_pp": 2.7533531010703882e-14
+    },
+    {
+      "series_id": "C14",
+      "index_type": "nominal",
+      "metric": "yoy_pct",
+      "official": 3.6509634514464437,
+      "calculated": 3.650963451446443,
+      "absolute_error_pp": 8.881784197001252e-16
+    },
+    {
+      "series_id": "C14",
+      "index_type": "nominal",
+      "metric": "ytd_pct",
+      "official": 3.4223759944066927,
+      "calculated": 3.422375994406668,
+      "absolute_error_pp": 2.4868995751603507e-14
+    },
+    {
+      "series_id": "C14",
+      "index_type": "nominal",
+      "metric": "rolling12_pct",
+      "official": 4.084716990293202,
+      "calculated": 4.084716990293202,
+      "absolute_error_pp": 0.0
+    },
+    {
+      "series_id": "C14",
+      "index_type": "real",
+      "metric": "yoy_pct",
+      "official": 4.986461168252788,
+      "calculated": 4.986461168252787,
+      "absolute_error_pp": 8.881784197001252e-16
+    },
+    {
+      "series_id": "C14",
+      "index_type": "real",
+      "metric": "ytd_pct",
+      "official": 4.316478387519567,
+      "calculated": 4.316478387519562,
+      "absolute_error_pp": 4.440892098500626e-15
+    },
+    {
+      "series_id": "C14",
+      "index_type": "real",
+      "metric": "rolling12_pct",
+      "official": 4.80031993233321,
+      "calculated": 4.80031993233323,
+      "absolute_error_pp": 2.042810365310288e-14
+    },
+    {
+      "series_id": "C15",
+      "index_type": "nominal",
+      "metric": "yoy_pct",
+      "official": 4.959231736055386,
+      "calculated": 4.959231736055392,
+      "absolute_error_pp": 5.329070518200751e-15
+    },
+    {
+      "series_id": "C15",
+      "index_type": "nominal",
+      "metric": "ytd_pct",
+      "official": 2.4366206947586733,
+      "calculated": 2.436620694758629,
+      "absolute_error_pp": 4.440892098500626e-14
+    },
+    {
+      "series_id": "C15",
+      "index_type": "nominal",
+      "metric": "rolling12_pct",
+      "official": 2.4823638264366252,
+      "calculated": 2.482363826436629,
+      "absolute_error_pp": 3.552713678800501e-15
+    },
+    {
+      "series_id": "C15",
+      "index_type": "real",
+      "metric": "yoy_pct",
+      "official": 1.545451169419863,
+      "calculated": 1.5454511694198647,
+      "absolute_error_pp": 1.7763568394002505e-15
+    },
+    {
+      "series_id": "C15",
+      "index_type": "real",
+      "metric": "ytd_pct",
+      "official": -0.3080673932993534,
+      "calculated": -0.3080673932993272,
+      "absolute_error_pp": 2.6201263381153694e-14
+    },
+    {
+      "series_id": "C15",
+      "index_type": "real",
+      "metric": "rolling12_pct",
+      "official": -0.520219240116532,
+      "calculated": -0.5202192401165262,
+      "absolute_error_pp": 5.773159728050814e-15
+    },
+    {
+      "series_id": "C16",
+      "index_type": "nominal",
+      "metric": "yoy_pct",
+      "official": 34.69449512180941,
+      "calculated": 34.694495121809396,
+      "absolute_error_pp": 1.4210854715202004e-14
+    },
+    {
+      "series_id": "C16",
+      "index_type": "nominal",
+      "metric": "ytd_pct",
+      "official": 36.317820125940244,
+      "calculated": 36.31782012594022,
+      "absolute_error_pp": 2.1316282072803006e-14
+    },
+    {
+      "series_id": "C16",
+      "index_type": "nominal",
+      "metric": "rolling12_pct",
+      "official": 33.14489917709247,
+      "calculated": 33.14489917709249,
+      "absolute_error_pp": 2.1316282072803006e-14
+    },
+    {
+      "series_id": "C16",
+      "index_type": "real",
+      "metric": "yoy_pct",
+      "official": 39.31692350982044,
+      "calculated": 39.316923509820434,
+      "absolute_error_pp": 7.105427357601002e-15
+    },
+    {
+      "series_id": "C16",
+      "index_type": "real",
+      "metric": "ytd_pct",
+      "official": 37.754362584003985,
+      "calculated": 37.75436258400396,
+      "absolute_error_pp": 2.842170943040401e-14
+    },
+    {
+      "series_id": "C16",
+      "index_type": "real",
+      "metric": "rolling12_pct",
+      "official": 33.94502880181321,
+      "calculated": 33.94502880181322,
+      "absolute_error_pp": 1.4210854715202004e-14
+    }
+  ]
+}
