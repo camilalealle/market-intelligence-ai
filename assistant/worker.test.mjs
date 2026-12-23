@@ -38,9 +38,14 @@ test('unsupported categories, invalid tools, injected arguments, arbitrary perio
   assert.throws(()=>validatePlan(q({tool:'sql',query:'DROP TABLE'})));
   assert.throws(()=>validatePlan(q({tool:'series',series:['https://evil.example']})));
   assert.throws(()=>validatePlan(q({tool:'compare',series:['C01','C01']})));
-  assert.throws(()=>validatePlan(q({tool:'overview',series:['C01']})));
+  assert.deepEqual(validatePlan({tool:'overview',series:['C01']}).series,[]);
+  assert.equal(validatePlan({tool:'unsupported',series:['C01'],period:'2026-10'}).tool,'unsupported');
+  assert.equal(validatePlan({tool:'signals',signal:'slowdown'}).limit,16);
+  assert.equal(validatePlan({tool:'signals',signal:'slowdown',series:['C01','C06'],period:null}).signal,'slowdown');
+  assert.equal(validatePlan({tool:'ranking'}).order,'top');
+  assert.throws(()=>validatePlan({tool:'forecast'}));
   assert.throws(()=>validatePlan(q({period:'2026-99'})));
-  assert.throws(()=>validatePlan(q({limit:999})));
+  assert.throws(()=>validatePlan(q({tool:'ranking',limit:999})));
   assert.match(executePlan(q({tool:'unsupported'}),data).title,/no disponible/);
   assert.match(executePlan(q({tool:'series',series:['C01'],period:'1900-01'}),data).title,/Periodo no disponible/);
 });
@@ -59,6 +64,10 @@ test('HTTP layer: origin, body cap, rate limit, stale period, tool routing, AI f
     const r=await worker.fetch(req(),env);assert.equal(r.status,200);assert.equal(r.headers.get('Access-Control-Allow-Origin'),'https://camilalealle.github.io');
     assert.equal((await r.json()).rows.values.length,6);
     assert.equal(modelCalls,1);
+    plan={tool:'signals',signal:'slowdown'};
+    const signals=await worker.fetch(req(),env);assert.equal(signals.status,200);assert.equal((await signals.json()).tool,'signals');
+    plan={tool:'unsupported'};
+    const unsupported=await worker.fetch(req(),env);assert.equal(unsupported.status,200);assert.match((await unsupported.json()).title,/no disponible/);
     plan=q({tool:'forecast',series:['evil']});
     assert.equal((await worker.fetch(req(),env)).status,422);
     assert.equal((await worker.fetch(req(),{...env,AI:{run:async()=>{throw Error('limit')}}})).status,503);

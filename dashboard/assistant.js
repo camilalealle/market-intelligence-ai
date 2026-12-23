@@ -28,7 +28,7 @@
       const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>{$('assistantQuestion').value=q;ask();};return b;
     }));
     $('assistantMethodTitle').textContent=t('Cómo funciona y alcance','How it works and scope');
-    $('assistantMethod').textContent=t('Llama 3.1 selecciona una consulta permitida en Cloudflare Workers AI. El motor solo lee datos del DANE publicados por este proyecto y no permite SQL libre. No contiene información privada ni de marcas, empresas o consumidores individuales. Las consultas se envían a Cloudflare; no introduzcas datos personales. El servicio tiene una cuota gratuita y puede no estar disponible temporalmente.','Llama 3.1 selects an approved query through Cloudflare Workers AI. The tool reads only published project data from DANE; arbitrary SQL is not allowed. No private, brand, company or individual consumer data. Queries are sent to Cloudflare; do not enter personal information. The service uses a free quota and may be temporarily unavailable.');
+    $('assistantMethod').textContent=t('Llama 3.3 selecciona una consulta permitida en Cloudflare Workers AI. El motor solo lee datos del DANE publicados por este proyecto y no permite SQL libre. No contiene información privada ni de marcas, empresas o consumidores individuales. Las consultas se envían a Cloudflare; no introduzcas datos personales. El servicio tiene una cuota gratuita y puede no estar disponible temporalmente.','Llama 3.3 selects an approved query through Cloudflare Workers AI. The tool reads only published project data from DANE; arbitrary SQL is not allowed. No private, brand, company or individual consumer data. Queries are sent to Cloudflare; do not enter personal information. The service uses a free quota and may be temporarily unavailable.');
     $('assistantResult').hidden=true;
     setStatus(endpoint?'':t('Asistente pendiente de conexión. El dashboard sigue disponible.','Assistant connection pending. The dashboard remains available.'));
     controls();
@@ -37,7 +37,7 @@
     switch(code){
       case'rate_limited':return t('Límite temporal de consultas. Intenta de nuevo en un minuto.','Temporary request limit. Try again in a minute.');
       case'data_period_mismatch':return t('Los datos se están actualizando. Recarga el dashboard e intenta de nuevo.','Data is updating. Refresh the dashboard and try again.');
-      case'invalid_plan':return t('No pude interpretar la consulta con seguridad. Reformúlala o usa una de las preguntas sugeridas.','Could not safely interpret the query. Rephrase or use a suggested question.');
+      case'invalid_plan':return t('No pude identificar una consulta válida. Prueba una pregunta sugerida; los datos disponibles son nacionales y por categoría, no de empresas o marcas.','Could not identify a valid query. Try a suggested question; the data covers national categories, not companies or brands.');
       default:return t('El asistente no está disponible temporalmente. Puedes seguir consultando el dashboard.','The assistant is temporarily unavailable. You can keep using the dashboard.');
     }
   }

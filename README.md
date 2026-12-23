@@ -32,4 +32,4 @@ The configured scheduled pipeline generates six-month real-sales index forecasts
 
 ## Market intelligence assistant
 
-A small Llama 3.1 model chooses an allow-listed analytical query. Deterministic tools retrieve published DANE KPIs, market signals, seasonality and six-month forecasts; the model never generates numerical claims. The public dashboard sends questions to a Cloudflare Worker only when requested. See [ASSISTANT_README.md](ASSISTANT_README.md) for deployment, tests and operational limits.
+A Llama 3.3 model chooses an allow-listed analytical query. Deterministic tools retrieve published DANE KPIs, market signals, seasonality and six-month forecasts; the model never generates numerical claims. The public dashboard sends questions to a Cloudflare Worker only when requested. See [ASSISTANT_README.md](ASSISTANT_README.md) for deployment, tests and operational limits.

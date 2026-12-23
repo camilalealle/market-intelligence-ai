@@ -4,7 +4,7 @@
 
 The existing Python build produces `site/assistant_data.json` from validated project artifacts: 17 series, latest 24 published months, 6 forecast months per series, seasonal indices and historical forecast metrics. It is a compact public, read-only data contract (not an independent database). The forecast and official-data validations in the existing pipeline still gate publication. GitHub Actions rebuilds it on publication.
 
-The dashboard sends a question, language and its data period to a single Cloudflare Worker. The Worker retrieves the fixed GitHub Pages data URL, verifies matching periods, and calls Workers AI (Llama 3.1 8B Instruct) once for a strict JSON tool plan. Only the approved tool and parameters are executed by JavaScript; numerical results and wording are formatted deterministically. Source, interpreted query and data period are shown. Inference does not receive the numerical dataset. This is a constrained tool-using assistant, not open-ended conversational AI, a general RAG system or an autonomous decision-maker. It handles one supported operation per question. It has no conversation memory or write access.
+The dashboard sends a question, language and its data period to a single Cloudflare Worker. The Worker retrieves the fixed GitHub Pages data URL, verifies matching periods, and calls Workers AI (Llama 3.3 70B Instruct) once for a strict JSON tool plan. Only the approved tool and parameters are executed by JavaScript; the tool is mandatory and irrelevant fields are omitted or normalized to safe defaults. For out-of-scope requests the server returns no data. Numerical results and wording are formatted deterministically. Source, interpreted query and data period are shown. Inference does not receive the numerical dataset. This is a constrained tool-using assistant, not open-ended conversational AI, a general RAG system or an autonomous decision-maker. It handles one supported operation per question. It has no conversation memory or write access.
 
 ## Tools
 
@@ -51,3 +51,6 @@ The project uses small questions (280 characters maximum), restricted CORS, appr
 ## Prospective validation
 
 Test at minimum: overall overview, ranking, food and beverage forecast, category comparison, slowdown, an unsupported brand-specific question, one historical month, English question, invalid prompt instructions, and rate/availability behavior. Confirm correct interpreted series, monthly period and numbers against dashboard/CSV. Live AI selection accuracy and operational integration are not established by local test mocks.
+
+### Live validation (December 23, 2026)
+The first model was unavailable in the Cloudflare catalog; it was replaced by Llama 3.3 70B Instruct. Live tests on the public dashboard verified forecast, ranking and comparison. An out-of-scope company-sales question and an English slowdown query initially failed closed with a generic interpretation message. The router contract was then simplified, without removing the allow-list or numerical validation. Real inference should be rechecked following deployment.
