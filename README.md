@@ -1,58 +1,96 @@
+🌐 Language: **English** | [Español](README_ES.md)
+
 # Market Intelligence AI | Colombia
 
-**From monthly market releases to actionable commercial intelligence — automatically.**
+**Automated market intelligence · Python · Forecasting · AI**
 
-A bilingual portfolio project by **Camila Leal Ledesma** (Production Engineer & Data Analyst). It helps commercial intelligence, category management and planning teams monitor Colombian retail, spot emerging changes, understand consumer sentiment and prepare for the next six published months without manually assembling reports.
+[**Explore the live dashboard**](https://camilalealle.github.io/market-intelligence-ai/) | [Executive report](https://camilalealle.github.io/market-intelligence-ai/report-en.html) | [Automation history](https://github.com/camilalealle/market-intelligence-ai/actions/workflows/update_market_data.yml)
 
-[**Open live dashboard**](https://camilalealle.github.io/market-intelligence-ai/) · [Executive briefing (ES)](https://camilalealle.github.io/market-intelligence-ai/report.html) · [Executive briefing (EN)](https://camilalealle.github.io/market-intelligence-ai/report-en.html) · [Automation runs](https://github.com/camilalealle/market-intelligence-ai/actions/workflows/update_market_data.yml)
+This project turns public economic data into a market intelligence platform for monitoring Colombian retail and consumer confidence. It is not a dashboard built once and left unchanged: the entire data-to-publication workflow is designed to run automatically.
 
-## What you can do in the demo
+When new data become available, the pipeline downloads and validates them, recalculates indicators, updates six-month forecasts and regenerates the dashboard and executive reports. It runs in the cloud using publicly available data, open-source libraries and free service tiers, with no paid BI subscription or personal computer running in the background.
 
-- **Monitor the market:** real and nominal retail growth, 16 category rankings, year-to-date and rolling growth, seasonality and commercial screening signals.
-- **Understand consumer sentiment:** confidence, expectations and current economic conditions, with publication periods shown independently.
-- **Plan scenarios:** six-month real-index forecasts with uncertainty bands and historical performance against a seasonal baseline.
-- **Ask in natural language:** e.g. “What categories are losing momentum?”, “Compare food and beverages with personal care”, or “Forecast food and non-alcoholic beverages”. The read-only AI assistant operates on DANE retail data; calculations are deterministic, not invented by the language model.
-- **Read or print the executive briefing:** an automatically generated bilingual report turns the findings into a short list of follow-up priorities. The machine-readable alert file is included; no email or push notifications are configured.
+## What you can explore
 
-## Evidence at the initial release (December 2026)
+- **Market overview:** growth, trends, seasonality and performance across 16 retail categories.
+- **Consumer confidence:** how households perceive their current economic situation and future prospects.
+- **Forecasts:** what the next six published months could look like, with uncertainty ranges.
+- **AI assistant:** ask questions about retail in everyday language. The model interprets the question; verified data and predefined calculations provide the answer.
+- **Executive report:** a short summary of what is growing, what needs attention and what to monitor next, including automatic screening alerts.
 
-| Measure | Observed result |
-|---|---:|
-| DANE history, Jan 2013–Oct 2026 | 6,640 observations (20 series × 2 index types × 166 months) |
-| Comparable rate checks against the DANE annex | 96 passed |
-| Fedesarrollo EOC history, Nov 2001–Nov 2026 | 301 monthly observations × 3 indicators |
-| Forecast coverage | 17 real series × 6 months |
-| Retrospective backtest | 816 predictions |
-| Forecast MAE, versus Seasonal Naive | 9.23 vs. 11.91 index points (22.5% lower) |
-| Historical performance by series | 12/17 beat the baseline; mean MASE 0.84 |
+[<img src="images/dashboard-preview.jpg" alt="Live dashboard at launch: retail indicators, AI assistant and consumer confidence" width="680">](https://camilalealle.github.io/market-intelligence-ai/)
 
-*These are dated initial-release measurements, not live KPIs or guaranteed future accuracy. The retrospective periods were examined during development and DANE historical data may be revised. See the forecast methodology below.*
+*Dashboard preview at launch (December 2026). Open the live version for the latest validated data; both the dashboard and report are available in English and Spanish.*
 
-## Architecture
+## How it updates
 
 ```text
-DANE EMC Excel annexes ──→ validation, retail KPIs and forecast ──┐
-Fedesarrollo EOC PDF ─────→ validation, consumer context ─────────┤
-                                                                 ↓
-      GitHub Actions (daily) → validated artifacts → GitHub Pages
-                                                ├─ dashboard (ES/EN)
-                                                ├─ executive briefing
-                                                └─ read-only DANE data contract
-                                                               ↑
-                                        Cloudflare Worker + Llama 3.3
+DANE (Excel) + Fedesarrollo (PDF)
+                 ↓
+      Python: extraction & validation
+                 ↓
+   Indicators, alerts & statistical forecasts
+                 ↓
+       GitHub Pages: dashboard & reports
+                 └──→ validated data → AI assistant
 ```
 
-Python (pandas, openpyxl, statsmodels, pypdf), JavaScript, Plotly, GitHub Actions/Pages and Cloudflare Workers AI. No database server, paid BI subscription or continuously running personal computer is required for the current scale.
+**GitHub Actions** orchestrates the whole pipeline and checks for new monthly releases and revisions every day at 8:17 a.m. Colombia time. There is no need to download files, retrain models or refresh the dashboard manually. If mandatory validation fails, publication stops rather than replacing valid data with questionable results.
 
-## Sources and analytical boundaries
+The workflow has been successfully triggered manually; the first unattended update with a new release is still to be observed.
 
-- [DANE — Encuesta Mensual de Comercio](https://www.dane.gov.co/index.php/estadisticas-por-tema/comercio-interno/encuesta-mensual-de-comercio-emc): indices base 2019=100; official national historical Excel series and retail annex. T01 excludes other vehicles. Real YoY is not nominal peso sales, market share or a measure of brand-specific demand.
-- [Fedesarrollo — Encuesta de Opinión del Consumidor](https://www.fedesarrollo.org.co/series/encuesta-opinion-del-consumidor): public historical annex and publication headline. Extracts the three numerical balances (ICC, IEC, ICE); checks continuous months beginning Nov 2001, valid bounds, consistency with the weighted components (60% IEC / 40% ICE, allowing rounding) and the published headline. The scanner was verified against the September, October and November 2026 annexes. The survey added Bucaramanga in November 2013; five-city coverage must not be confused with a census of Colombian consumers. Opinion balances and sales growth are different measures. The dashboard aligns reference months where available and never infers causation or treats confidence as a forecasting covariate.
-- The new EOC source is complementary: if extraction or checks fail, its latest validated observation is explicitly marked retained (or unavailable if there is no history); DANE publication may continue. A failed mandatory DANE or forecast validation stops publication.
+## Results at launch — December 2026
 
-## Reproduce locally
+| Evidence | Result |
+|---|---:|
+| Retail data (Jan 2013–Oct 2026) | 6,640 observations |
+| Checks against comparable DANE figures | 96 passed |
+| Consumer confidence history (Nov 2001–Nov 2026) | 301 months |
+| Forecasts | 17 real-index series × 6 months |
+| Historical forecast evaluations | 816 |
+| Forecast MAE improvement over seasonal baseline | 22.5% |
+| Automated tests | 21 Python + 5 JavaScript passed |
 
-Python 3.14, virtual environment, Node.js for assistant tests. From the repo root:
+The forecast selection policy reduced average absolute error from **11.91 to 9.23 index points** in retrospective testing. This is historical evidence, not a guarantee of future performance.
+
+## Tools and sources
+
+| Tool | Purpose |
+|---|---|
+| Python, pandas, openpyxl, pypdf | Data extraction, transformation and quality checks |
+| statsmodels | Statistical time-series forecasting |
+| JavaScript, Plotly | Interactive bilingual dashboard |
+| GitHub Actions & Pages | Scheduled execution and web publishing |
+| Cloudflare Workers AI (Llama 3.3) | Natural-language queries with controlled tools |
+
+Data: [DANE — Monthly Retail Survey (EMC)](https://www.dane.gov.co/index.php/estadisticas-por-tema/comercio-interno/encuesta-mensual-de-comercio-emc) and [Fedesarrollo — Consumer Opinion Survey (EOC)](https://www.fedesarrollo.org.co/series/encuesta-opinion-del-consumidor).
+
+## Technical details
+
+- [Forecast methodology and validation](FORECAST_README.md)
+- [Model comparison experiments](FORECAST_COMPARISON_README.md)
+- [AI assistant: architecture, tools and tests](ASSISTANT_README.md)
+- [Processed data and validation artifacts](data/processed)
+- [Automated workflow](.github/workflows/update_market_data.yml)
+
+<details>
+<summary>Methodology, quality controls and limitations</summary>
+
+- Retail indices use base 2019 = 100. The headline aggregate T01 excludes other vehicles. Real growth is not sales revenue in pesos, market share or brand-specific demand.
+- The pipeline calculates real and nominal year-over-year growth, unadjusted month-over-month growth, year-to-date and trailing 12-month growth, and three-month average annual growth. Acceleration compares the latest three-month average with the preceding three months.
+- Screening uses historical absolute acceleration thresholds (75th percentile, minimum 1 percentage point) and robust z-scores against the prior 36 months (|z| ≥ 3.5). These are review signals, not significance tests or evidence of causes. Descriptive seasonality uses median ratios to a centered 12-month moving average, normalized to mean 100. C16 implicit price growth is excluded; C01/C10 and T01/T03 are excluded from the direct official-annex comparisons due to differences in scope. C16 is checked separately.
+- Forecast candidates are Seasonal Naive, seasonal drift and Holt-Winters. Selection and empirical uncertainty bands use rolling historical validation. The retrospective periods were inspected during research and historical data can be revised; this is not independent prospective validation. At launch, 12 of 17 series beat the seasonal baseline in MAE; mean MASE was 0.84.
+- Fedesarrollo EOC extracts confidence, expectations and current conditions (ICC, IEC, ICE), checks continuity and bounds, the headline, and consistency with 60% IEC + 40% ICE allowing for rounding. The scanner was verified against three consecutive 2026 annexes (September–November). Five-city survey coverage dates from November 2013; it is not a national census. Opinion balances are not sales growth. They are shown as context, not used as forecasting inputs or to infer causation.
+- The sources have independent publication periods. A failed EOC refresh retains the last validated observation with a status notice (or marks it unavailable); a failed mandatory DANE or forecast validation stops publication.
+- The read-only assistant supports DANE retail questions only, within a fixed set of seven tools. It can select an incorrect supported query; the interpretation, source and period are displayed for verification. Reports and alert files are generated from validated calculations, not invented by the language model. Alerts are published on the site, not sent by email or push notification.
+- Current operation uses the free public-repository runner and hosting tiers and Workers Free limits. Source changes, quotas and service availability can require maintenance; GitHub may disable scheduled workflows after 60 days of repository inactivity. If data dates stop advancing, inspect the Actions history.
+
+</details>
+
+<details>
+<summary>Run locally</summary>
+
+Python 3.14 and Node.js, from the repository root in an active virtual environment:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -65,21 +103,10 @@ node --test assistant/worker.test.mjs
 python -m http.server 8000 --directory site
 ```
 
-Open http://localhost:8000. Plotly requires a network connection; the optional assistant requires a deployed Worker and the project endpoint in `dashboard/assistant_config.json`. For offline DANE processing, use the original matching historical/monthly Excel annexes under `data/raw` and run `python main.py --local --period YYYY-MM`. The full history is reprocessed to capture revisions; unchanged validated forecast inputs are cached. The EOC source may be retained offline from its independently validated JSON artifact.
+Open http://localhost:8000. Internet access is needed for live sources, Plotly and the deployed AI endpoint. See the assistant documentation for its one-time deployment. For offline DANE processing, place matching source Excel files in `data/raw` and run `python main.py --local --period YYYY-MM`. Historical data are reprocessed for revisions; identical validated forecast inputs are cached. Consumer data can be retained from the validated JSON artifact.
 
-## Technical documentation
+</details>
 
-- [Forecast methodology](FORECAST_README.md): candidate selection (Seasonal Naive, seasonal drift, Holt-Winters), leakage-aware rolling backtest, empirical bands, MAE/RMSE/MASE/coverage and cache integrity.
-- [Model comparison experiments](FORECAST_COMPARISON_README.md).
-- [AI assistant](ASSISTANT_README.md): scope, seven allowed tools, read-only validation, live deployment, tests and rate/availability limits.
-- [Processed data](data/processed): market indices, KPIs, signals, seasonality, source validation, forecast artifacts and independent consumer-confidence artifact. The EOC original PDF is linked, not redistributed.
+---
 
-### KPI and signal definitions
-
-Real and nominal YoY, unadjusted MoM, YTD, trailing 12-month growth, rolling three-month mean YoY and its difference versus the preceding three months. Screening thresholds use historical 75th percentile absolute acceleration (minimum one percentage point) and robust z-score against prior 36 months (absolute z ≥ 3.5). These are screening rules, not statistical significance tests. Seasonality is descriptive (median ratio to centered 12-month moving average, mean 100); not a forecasting input. C16 implicit price growth is excluded conservatively; C01/C10 and T01/T03 are excluded from the direct official-annex rate checks because scopes differ. C16 rates are cross-checked separately.
-
-## Operation and reliability
-
-The pipeline is scheduled at 13:17 UTC (08:17 Colombia) each day to detect new monthly releases and revisions, not to imply that the sources release daily. GitHub Actions validates, refreshes artifacts and deploys the static site; it also posts the briefing to the job summary. Manual workflow runs have succeeded, and the scheduled trigger is configured; the first unattended new-release update remains to be observed. Review the Actions link if publication dates stop advancing. GitHub may disable scheduled workflows after 60 days without repository activity; third-party website changes, quota exhaustion and provider/model availability may require maintenance. The design uses standard free public-repo runners and the Workers Free tier, not a guarantee of free/uninterrupted service forever. The AI can select an incorrect supported query; verify its displayed interpretation and evidence. No private data or business decisions should be delegated to it.
-
-**Business scope:** market-level external intelligence and decision support, not sales forecasting for Postobón or any particular company. No unsupported causality, individual consumer profiles, paid data integrations or measured labor savings are claimed.
+**Camila Leal Ledesma** — Production Engineer | Data Analyst
