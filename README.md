@@ -15,3 +15,7 @@ Run `python main.py` to refresh all outputs; offline: `python main.py --local --
 - `validation_report.json`: 96 comparisons against DANE minorista sheet 1.1, tolerance 0.05 pp. C01/C10 are combined categories, T01/T03 have different scope from headline totals; excluded from this cross-check. C16 rates checked separately against official values.
 
 No extra dependencies. Initial verification used pandas 2.2.3 in the build environment; repository retains its existing pinned versions. Monthly indices are not monetary sales or market shares. MoM is not seasonally adjusted. Publication occurs only after validation; scheduled run and future releases still require operational verification.
+
+## Dashboard
+
+Build from validated processed data: `python dashboard/build.py`. Preview with `python -m http.server 8000 --directory site`, then open `http://localhost:8000`. Plotly.js loads from a pinned CDN and requires internet. GitHub Actions builds and deploys the site after successful validation; configure Pages source as GitHub Actions. The dashboard is descriptive; forecasting and AI are not yet implemented.
