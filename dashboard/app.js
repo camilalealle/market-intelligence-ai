@@ -15,6 +15,7 @@ $('lang').onclick=()=>{en=!en;render()};$('series').onchange=trends;$('range').o
 function executive(cats,real,nom){
  const pos=cats.filter(r=>r.yoy_pct>0),neg=cats.filter(r=>r.yoy_pct<0),top=cats[0],slow=[...cats].filter(r=>r.signal==='slowing_expansion'||r.signal==='deepening_contraction').sort((a,b)=>a.acceleration_pp-b.acceleration_pp)[0];
  $('execTitle').textContent=tr('Panorama ejecutivo','Executive overview');
+ $('reportLink').textContent=tr('Abrir informe ejecutivo','Open executive briefing');$('reportLink').href=en?'report-en.html':'report.html';
  const lines=[tr(`El mercado registra ${fmt(real.yoy_pct)} de variación real interanual y ${fmt(nom.yoy_pct)} nominal.`,`The market records ${fmt(real.yoy_pct)} real and ${fmt(nom.yoy_pct)} nominal YoY growth.`),tr(`${pos.length} de ${cats.length} categorías crecen y ${neg.length} se contraen. Lidera ${name(top.series_id)} (${fmt(top.yoy_pct)}).`,`${pos.length} of ${cats.length} categories grow and ${neg.length} contract. ${name(top.series_id)} leads (${fmt(top.yoy_pct)}).`)];
  if(slow)lines.push(tr(`Seguimiento: ${name(slow.series_id)} registra una tendencia de ${fmt(slow.trend3_pct)} y un cambio de ${fmt(slow.acceleration_pp,' pp')} frente al trimestre móvil anterior.`,`Watch: ${name(slow.series_id)} records a ${fmt(slow.trend3_pct)} trend and a ${fmt(slow.acceleration_pp,' pp')} change versus the preceding three months.`));
  $('exec').replaceChildren(...lines.map(t=>{const p=document.createElement('p');p.textContent=t;return p}));

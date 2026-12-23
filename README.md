@@ -33,3 +33,9 @@ The configured scheduled pipeline generates six-month real-sales index forecasts
 ## Market intelligence assistant
 
 A Llama 3.3 model chooses an allow-listed analytical query. Deterministic tools retrieve published DANE KPIs, market signals, seasonality and six-month forecasts; the model never generates numerical claims. The public dashboard sends questions to a Cloudflare Worker only when requested. See [ASSISTANT_README.md](ASSISTANT_README.md) for deployment, tests and operational limits.
+
+## Automated executive briefing and signals
+
+The existing dashboard build also creates a Spanish/English decision-oriented monthly briefing (`site/report.html`, `site/report-en.html`), a Markdown job summary and `site/market_alerts.json`. Outputs are deterministic, require no paid API or new dependency, and refresh on each successful publication using the latest validated DANE period. The same input facts drive every output; opening the report or generating it does not use the AI quota. The report is print-ready (the browser can save it as PDF); no PDF service is necessary. The scheduled workflow also attaches the brief to its GitHub Actions job summary.
+
+The report uses the observed real YoY growth of T01 and 16 categories, compares category rates against the previous published month, and presents the six-month forecast with empirical bands and historical MAE. Alert priority: anomaly review, screening for slowdown/deepening contraction and negative current real YoY, then accelerating expansion. Identify affected categories and verify against comparable internal data before changing plans. These are descriptive/retrospective signals, not causal findings or company-level forecasts. The alert file is machine-readable for future integrations; no email or push notifications are configured. The report always shows the latest period (and revisions), rather than claiming a new release every day; prior numerical artifacts remain in Git history.

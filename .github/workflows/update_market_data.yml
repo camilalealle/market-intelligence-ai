@@ -50,6 +50,9 @@ jobs:
       - name: Validate assistant data and tool contracts
         run: node --test assistant/worker.test.mjs
 
+      - name: Publish executive summary in workflow
+        run: cat site/executive_summary.md >> "$GITHUB_STEP_SUMMARY"
+
       - name: Commit and publish updated data
         shell: bash
         run: |

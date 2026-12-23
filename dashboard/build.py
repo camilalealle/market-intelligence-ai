@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 import pandas as pd
 from assistant_data import build_assistant_data
+from executive_report import build_report
 import re
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -41,7 +42,9 @@ def build():
         raise ValueError('Forecast series or horizon mismatch')
     payload['forecasts']=json.loads(forecast.to_json(orient='records'))
     payload['forecast_report']=prediction
-    build_assistant_data(payload, out/'assistant_data.json')
+    assistant_data=build_assistant_data(payload, out/'assistant_data.json')
+    brief=build_report(assistant_data,report,prediction,out)
+    print(f'Executive report generated: {brief["period"]} | {len(brief["alerts"])} screening alerts')
     config=json.loads((ROOT/'dashboard'/'assistant_config.json').read_text(encoding='utf-8-sig'))
     endpoint=config.get('endpoint','').strip().rstrip('/')
     if endpoint and not re.fullmatch(r'https://[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev', endpoint):
