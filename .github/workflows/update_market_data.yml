@@ -47,6 +47,9 @@ jobs:
       - name: Build dashboard
         run: python dashboard/build.py
 
+      - name: Validate assistant data and tool contracts
+        run: node --test assistant/worker.test.mjs
+
       - name: Commit and publish updated data
         shell: bash
         run: |

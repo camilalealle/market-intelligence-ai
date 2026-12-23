@@ -25,7 +25,11 @@ The analytics layer uses pandas and NumPy. Forecasting adds statsmodels. Initial
 
 ## Dashboard
 
-Build from validated processed data: `python dashboard/build.py`. Preview with `python -m http.server 8000 --directory site`, then open `http://localhost:8000`. Plotly.js loads from a pinned CDN and requires internet. GitHub Actions builds and deploys the site after successful validation; configure Pages source as GitHub Actions. The dashboard contains descriptive analytics and predictive intelligence; a generative AI assistant is not yet implemented.
+Build from validated processed data: `python dashboard/build.py`. Preview with `python -m http.server 8000 --directory site`, then open `http://localhost:8000`. Plotly.js loads from a pinned CDN and requires internet. GitHub Actions builds and deploys the site after successful validation; configure Pages source as GitHub Actions. The dashboard contains descriptive analytics, predictive intelligence and a configurable read-only natural-language assistant. The assistant is enabled only after deploying its Cloudflare Worker and configuring its URL; dashboard analytics remain independent of the AI service.
 
 ## Predictive intelligence
 The configured scheduled pipeline generates six-month real-sales index forecasts for 17 series, using Seasonal Naive, seasonal drift and Holt-Winters with rolling model selection, empirical prediction intervals and a retrospective backtest. Results are cached by validated input and implementation hashes. See [FORECAST_README.md](FORECAST_README.md) for methodology and caveats. Run `python -m src.forecast` before building the dashboard locally. Historical coverage is observed, not guaranteed future confidence.
+
+## Market intelligence assistant
+
+A small Llama 3.1 model chooses an allow-listed analytical query. Deterministic tools retrieve published DANE KPIs, market signals, seasonality and six-month forecasts; the model never generates numerical claims. The public dashboard sends questions to a Cloudflare Worker only when requested. See [ASSISTANT_README.md](ASSISTANT_README.md) for deployment, tests and operational limits.

@@ -4,6 +4,8 @@ import hashlib
 from pathlib import Path
 import shutil
 import pandas as pd
+from assistant_data import build_assistant_data
+import re
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -39,11 +41,17 @@ def build():
         raise ValueError('Forecast series or horizon mismatch')
     payload['forecasts']=json.loads(forecast.to_json(orient='records'))
     payload['forecast_report']=prediction
-    for name in ['index.html','style.css','app.js']:
+    build_assistant_data(payload, out/'assistant_data.json')
+    config=json.loads((ROOT/'dashboard'/'assistant_config.json').read_text(encoding='utf-8-sig'))
+    endpoint=config.get('endpoint','').strip().rstrip('/')
+    if endpoint and not re.fullmatch(r'https://[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev', endpoint):
+        raise ValueError('Assistant endpoint must be an HTTPS workers.dev URL')
+    payload['assistant_endpoint']=endpoint
+    for name in ['index.html','style.css','app.js','assistant.js']:
         shutil.copyfile(ROOT/'dashboard'/name,out/name)
     (out/'data.js').write_text('window.MARKET_DATA='+json.dumps(payload,ensure_ascii=False,allow_nan=False)+';\n',encoding='utf-8')
     html=(out/'index.html').read_text(encoding='utf-8')
-    for asset in ['style.css','app.js','data.js','market_kpis.csv','category_signals.csv','seasonality.csv','forecasts.csv','model_performance.csv','forecast_backtest.csv']:
+    for asset in ['style.css','app.js','assistant.js','data.js','market_kpis.csv','category_signals.csv','seasonality.csv','forecasts.csv','model_performance.csv','forecast_backtest.csv']:
         digest=hashlib.sha256((out/asset).read_bytes()).hexdigest()[:16]
         html=html.replace(f'"{asset}"',f'"{asset}?v={digest}"')
     (out/'index.html').write_text(html,encoding='utf-8')
